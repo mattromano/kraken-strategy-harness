@@ -199,7 +199,7 @@ def cmd_chart(args) -> int:
         fee=args.fee, slippage=args.slippage,
         rsi_exit=args.rsi_exit, rsi_period=args.rsi_period)
     html = chartmod.render_html(candles, positions, result, meta)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         f.write(html)
     buys = sum(1 for i in range(1, len(positions)) if positions[i] == 1 and positions[i-1] == 0)
     sells = sum(1 for i in range(1, len(positions)) if positions[i] == 0 and positions[i-1] == 1)
